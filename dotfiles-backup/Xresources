@@ -1,0 +1,110 @@
+! Default is 96; 120 (125%) is well-suited for 2560x1600 laptop screens
+Xft.dpi: 120
+! --- 基础外观与字体（上古工作站灵魂） ---
+XTerm*termName: xterm-256color
+XTerm*locale: true
+XTerm*utf8: 1
+XTerm*faceName: Terminus
+XTerm*faceNameDoublesize: Noto Sans Mono CJK SC
+XTerm*faceSize: 12
+XTerm*inputMethod: fcitx
+! 防止字体模糊或行距过挤
+XTerm*renderFont: true
+XTerm*antialias: false
+
+! --- 复古磷光屏配色（IBM 黑底绿字） ---
+! 如果你更喜欢经典的琥珀屏（黑底橘黄），把 foreground 改成 #ffb000
+XTerm*background: #0c0f0c
+XTerm*foreground: #33ff33
+XTerm*cursorColor: #33ff33
+XTerm*cursorBlink: true
+
+! --- 窗口内边距与滚动条 ---
+XTerm*internalBorder: 8
+XTerm*scrollBar: true
+XTerm*rightScrollBar: true
+XTerm*saveLines: 4096
+XTerm*ScrollTtyOutput: false
+XTerm*ScrollKey: true
+
+! --- 让 Ctrl+Shift+C / Ctrl+Shift+V 支持系统剪贴板 ---
+XTerm*selectToClipboard: true
+XTerm*VT100.Translations: #override \
+  Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+  Ctrl Shift <Key>V: insert-selection(CLIPBOARD)
+! ==============================================================================
+! URxvt - Fine-Tuned IBM Workstation / CDE Configuration
+! ==============================================================================
+
+! --- Font & CJK Fallback (Terminus sharp bitmap + clean Chinese fallback) ---
+URxvt.font:                 xft:Terminus:size=12:antialias=false,xft:Noto Sans CJK SC:size=11
+URxvt.boldFont:             xft:Terminus:bold:size=12:antialias=false,xft:Noto Sans CJK SC:bold:size=11
+URxvt.letterSpace:          0
+URxvt.lineSpace:            1
+URxvt.inputMethod:          fcitx
+URxvt.preeditType:          OverTheSpot,Root
+
+! --- Terminal Behavior & Geometry ---
+URxvt.termName:             rxvt-unicode-256color
+URxvt.geometry:             90x28
+URxvt.internalBorder:       8
+URxvt.saveLines:            8192
+URxvt.scrollTtyOutput:      false
+URxvt.scrollWithBuffer:     true
+URxvt.scrollTtyKeypress:    true
+URxvt.urgentOnBell:         true
+URxvt.visualBell:           false
+
+! --- Classic Workstation Scrollbar ---
+URxvt.scrollBar:            true
+URxvt.scrollBar_right:      true
+URxvt.scrollstyle:          plain
+URxvt.scrollColor:          #707070
+URxvt.troughColor:          #1a1e1a
+
+! --- Cursor ---
+URxvt.cursorBlink:          true
+URxvt.cursorUnderline:      false
+URxvt.cursorColor:          #33ff33
+
+! --- Clipboard & Modern Shortcuts (Ctrl+Shift+C / Ctrl+Shift+V) ---
+URxvt.iso14755:             false
+URxvt.iso14755_52:          false
+URxvt.clipboard.autocopy:   false
+URxvt.keysym.Shift-Control-C: eval:selection_to_clipboard
+URxvt.keysym.Shift-Control-V: eval:paste_clipboard
+
+! --- Disable Default Perl Bloat, Keep Only Useful Features ---
+URxvt.perl-ext-common:      default,matcher,selection-to-clipboard
+URxvt.url-launcher:         firefox
+URxvt.matcher.button:       1
+
+! --- Retro P31 Phosphor Green Theme (IBM Terminal) ---
+! (Tip: For Amber CRT, change foreground & cursorColor to #ffb000)
+URxvt.background:           #0c0f0c
+URxvt.foreground:           #33ff33
+
+! Black / Dark Grey
+URxvt.color0:               #0c0f0c
+URxvt.color8:               #4c5c4c
+! Red
+URxvt.color1:               #cc3333
+URxvt.color9:               #ff5555
+! Green
+URxvt.color2:               #28c828
+URxvt.color10:              #33ff33
+! Yellow / Amber
+URxvt.color3:               #ccaa22
+URxvt.color11:              #ffdd44
+! Blue (matched to FVWM steel blue)
+URxvt.color4:               #3a6ea5
+URxvt.color12:              #6aa0d8
+! Magenta
+URxvt.color5:               #aa44aa
+URxvt.color13:              #dd77dd
+! Cyan
+URxvt.color6:               #22aabb
+URxvt.color14:              #55ddee
+! White / Light Grey
+URxvt.color7:               #b0c4b0
+URxvt.color15:              #e0ffe0

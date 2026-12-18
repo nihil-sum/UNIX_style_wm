@@ -1,0 +1,520 @@
+# ==============================================================================
+# Solaris / IBM AIX CDE Workstation — FVWM3 Configuration
+# ==============================================================================
+
+# 1. Core Variables & Asset Paths
+ImagePath $[FVWM_USERDIR]/icons:$[FVWM_USERDIR]/backdrops:+
+
+InfoStoreAdd terminal urxvt
+InfoStoreAdd browser  firefox
+InfoStoreAdd filemgr  pcmanfm
+
+# Classic 2x2 Virtual Workspace Grid (CDE Workspaces One..Four)
+DesktopSize 2x2
+DesktopName 0 Workstation
+
+EdgeScroll 0 0
+EdgeResistance 150
+EdgeThickness 1
+ClickTime 250
+OpaqueMoveSize 100
+SnapAttraction 8 SameType Screen
+MoveThreshold 3
+
+# Reserve bottom space for the CDE Front Panel so maximized windows stay clear
+EwmhBaseStruts 0 0 0 92
+
+# Classic X11 Workstation Cursors
+CursorStyle ROOT    left_ptr
+CursorStyle DEFAULT left_ptr
+CursorStyle SYS     left_ptr
+CursorStyle TITLE   left_ptr
+CursorStyle MOVE    fleur
+CursorStyle WAIT    watch
+CursorStyle SELECT  crosshair
+
+# 2. Load Active CDE Palette (Switchable live via Style Manager)
+Read $[FVWM_USERDIR]/palettes/current.fvwm
+
+# 3. Authentic Motif / CDE Window Decorations & 3D Beveled Borders
+Style * Font "xft:TeX Gyre Heros:bold:size=10"
+Style * IconFont "xft:TeX Gyre Heros:bold:size=8"
+Style * Colorset 2, HilightColorset 1
+Style * BorderColorset 2, HilightBorderColorset 1
+Style * BorderWidth 6, HandleWidth 6
+Style * MWMFunctions, MWMDecor, MWMBorder, HintOverride
+Style * DecorateTransient
+Style * ClickToFocus, ClickToFocusPassesClick
+Style * MinOverlapPlacement, SmartPlacement
+Style * ResizeOpaque
+
+# Classic CDE Desktop Icon Box (top-left cascading workstation icons)
+Style * Icon default-app.xpm, IconOverride
+Style * IconBox 18 18 320 -110, IconFill top left, IconGrid 84 78
+Style * IconTitleColorset 10, HilightIconTitleColorset 1
+Style * IconBackgroundColorset 5, IconBackgroundRelief 2, IconBackgroundPadding 4
+Style * IconTitleRelief 2, IconTitleFormat %i
+
+# Application-specific workstation icons
+Style "URxvt"            Icon terminal.xpm
+Style "XTerm"            Icon terminal.xpm
+Style "Alacritty"        Icon terminal.xpm
+Style "firefox*"         Icon web.xpm
+Style "Navigator"        Icon web.xpm
+Style "clash-verge*"     Icon web.xpm
+Style "Pcmanfm"          Icon files.xpm
+Style "Arandr"           Icon tools.xpm
+Style "Pavucontrol"      Icon tools.xpm
+Style "fcitx5-config-qt" Icon tools.xpm
+Style "wechat*"          Icon chat.xpm
+Style "WeChat*"          Icon chat.xpm
+Style "qq*"              Icon chat.xpm
+Style "QQ*"              Icon chat.xpm
+Style "wps*"             Icon office.xpm
+Style "Wps*"             Icon office.xpm
+Style "et"               Icon office.xpm
+Style "wpp"              Icon office.xpm
+Style "wpspdf"           Icon office.xpm
+
+# Motif Session Confirmation Dialog & System Tray window rules
+Style "CDE Session Control" \
+    CenterPlacement, StaysOnTop, GrabFocus, FixedSize, \
+    BorderWidth 4, HandleWidth 4, WindowListSkip, CirculateSkip
+
+Style "stalonetray" \
+    NoTitle, NoHandles, Sticky, WindowListSkip, CirculateSkip, \
+    FixedSize, BorderWidth 2, HandleWidth 2, NeverFocus, Colorset 5
+
+# Raised 3D Motif Titlebar & Borders (True chiseled CDE bevels)
+TitleStyle Height 24
+TitleStyle Active   Colorset 1 -- Raised
+TitleStyle Inactive Colorset 2 -- Raised
+BorderStyle Active   Colorset 1 -- Raised
+BorderStyle Inactive Colorset 2 -- Raised
+
+# Classic Motif Titlebar Buttons (1=Window Menu Dash, 4=Iconify Dot, 2=Maximize Box)
+ButtonStyle Reset
+ButtonStyle All -- UseTitleStyle Raised
+ButtonStyle All ActiveDown -- Sunken
+# Button 1 (Left): Motif horizontal window-menu bar
+AddButtonStyle 1 Vector 5 18x42@1 82x42@1 82x58@0 18x58@0 18x42@1
+# Button 4 (Right-Inner): Motif small centered iconify square
+AddButtonStyle 4 Vector 5 38x38@1 62x38@1 62x62@0 38x62@0 38x38@1
+# Button 2 (Right-Outer): Motif large centered maximize square
+AddButtonStyle 2 Vector 5 22x22@1 78x22@1 78x78@0 22x78@0 22x22@1
+
+# 4. Authentic Motif / CDE Menus
+MenuStyle * Mwm
+MenuStyle * MenuColorset 0, ActiveColorset 3, GreyedColorset 2
+MenuStyle * Font "xft:TeX Gyre Heros:bold:size=10"
+MenuStyle * TitleFont "xft:TeX Gyre Heros:bold:size=10"
+MenuStyle * BorderWidth 2, Hilight3DThick, ReliefWidth 2
+MenuStyle * TitleUnderlines2, SeparatorsLong, TrianglesRelief
+MenuStyle * VerticalItemSpacing 3 3, VerticalTitleSpacing 4 4
+MenuStyle * PopupOffset 0 100
+
+# 5. Classic 2x2 Workspace Pager (Top-right corner, toggleable via Front Panel / Alt+P)
+DestroyModuleConfig FvwmPager: *
+*FvwmPager: Geometry 148x102-14+14
+*FvwmPager: Colorset * 4
+*FvwmPager: HilightColorset * 1
+*FvwmPager: WindowColorsets 2 1
+*FvwmPager: Font "xft:TeX Gyre Heros:bold:size=8"
+*FvwmPager: SmallFont "xft:Terminus:size=6:antialias=false"
+*FvwmPager: Balloons All
+*FvwmPager: BalloonColorset * 0
+*FvwmPager: BalloonFont "xft:TeX Gyre Heros:bold:size=8"
+*FvwmPager: Label 0 "WORKSPACES"
+*FvwmPager: UseSkipList
+
+Style "FvwmPager" \
+    NoTitle, NoHandles, Sticky, WindowListSkip, CirculateSkip, \
+    FixedSize, BorderWidth 3, HandleWidth 3, NeverFocus
+
+# 6. Load Authentic CDE Front Panel
+Read $[FVWM_USERDIR]/frontpanel.fvwm
+
+# 7. Dynamic Workspace & Monitor Hotplug Event Sync
+DestroyModuleConfig FvwmEvent-CDE: *
+*FvwmEvent-CDE: Cmd Function
+*FvwmEvent-CDE: new_page         FuncOnPageChange
+*FvwmEvent-CDE: monitor_changed  FuncOnScreenChange
+*FvwmEvent-CDE: monitor_enabled  FuncOnScreenChange
+*FvwmEvent-CDE: monitor_disabled FuncOnScreenChange
+
+# 8. Startup & Session Initialization
+DestroyFunc StartFunction
+AddToFunc StartFunction
++ I Test (Restart) Exec exec xrdb -nocpp -merge ~/.Xresources
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh restore "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
++ I Module FvwmEvent FvwmEvent-CDE
++ I Module FvwmButtons CDEFrontPanel
++ I Wait CDEFrontPanel
++ I All (CDEFrontPanel) Move 50-50w -4p ewmhiwa
++ I FuncUpdateWorkspaceButtons
++ I Module FvwmPager 0 0
+
+# 9. Menus (Workspace Root Menu & CDE Front Panel Subpanels)
+DestroyMenu MenuFvwmRoot
+AddToMenu MenuFvwmRoot "WORKSPACE MENU" Title
++ "Terminal (urxvt)"     Exec exec $[infostore.terminal]
++ "Files (pcmanfm)"      Exec exec $[infostore.filemgr]
++ "Web (Firefox)"        Exec exec $[infostore.browser]
++ "Run Command (dmenu)"  FuncRunDmenu
++ ""                     Nop
++ "Applications"         Popup MenuSubTerminal
++ "Files & Office"       Popup MenuSubFiles
++ "Network & Chat"       Popup MenuSubNet
++ "Style Manager"        Popup MenuStyleManager
++ "System Tools"         Popup MenuSettings
++ "Windows"              WindowList
++ ""                     Nop
++ "Toggle Pager"         FuncTogglePager
++ "Toggle System Tray"   FuncToggleTray
++ "Refresh Screen"       Refresh
++ "Session & Power..."   FuncSessionDialog
+
+DestroyMenu MenuSubTerminal
+AddToMenu MenuSubTerminal "TERMINALS" Title
++ "Workstation Shell (urxvt)" Exec exec urxvt
++ "Classic XTerm"             Exec exec xterm
++ "Alacritty"                 Exec exec alacritty
++ ""                          Nop
++ "System Monitor (htop)"     Exec exec urxvt -title "System Monitor" -e htop
++ "Network Manager (nmtui)"   Exec exec urxvt -title "Network Manager" -e nmtui
++ "Calendar (cal -3)"         Exec exec urxvt -title "Calendar" -geometry 68x16 -e sh -c 'cal -3; echo ""; read -n 1 -p "Press any key to close..."'
+
+DestroyMenu MenuSubFiles
+AddToMenu MenuSubFiles "FILES & OFFICE" Title
++ "File Manager (pcmanfm)"    Exec exec pcmanfm
++ "Home Directory"            Exec exec pcmanfm ~
++ "Downloads"                 Exec exec pcmanfm ~/Downloads
++ ""                          Nop
++ "WPS Writer (wps)"          Exec exec wps
++ "WPS Spreadsheets (et)"     Exec exec et
++ "WPS Presentation (wpp)"    Exec exec wpp
++ "WPS PDF (wpspdf)"          Exec exec wpspdf
++ ""                          Nop
++ "Vim Editor"                Exec exec urxvt -title "Vim" -e vim
++ "FVWM Config (vim)"         Exec exec urxvt -title "FVWM Config" -e vim ~/.fvwm/config
+
+DestroyMenu MenuSubNet
+AddToMenu MenuSubNet "NETWORK & CHAT" Title
++ "Firefox Browser"           Exec exec firefox
++ "WeChat"                    Exec exec wechat-uos
++ "QQ"                        Exec exec qq
++ ""                          Nop
++ "Network Manager (nmtui)"   Exec exec urxvt -title "Network Manager" -e nmtui
++ "Bluetooth (blueman)"       Exec exec blueman-manager
++ "Clash Verge"               Exec exec clash-verge
+
+DestroyMenu MenuStyleManager
+AddToMenu MenuStyleManager "CDE STYLE MANAGER" Title
++ "Color Palettes"            Popup MenuPalettes
++ "Workstation Wallpapers"    Popup MenuWallpapers
++ "CDE Pattern Backdrops"     Popup MenuBackdrops
++ "Toggle Per-Workspace BG"   FuncTogglePerWorkspaceBg
++ ""                          Nop
++ "GTK Theme (lxappearance)"  Exec exec lxappearance
++ "Input Method (Fcitx5)"     Exec exec fcitx5-configtool
++ "Display Layout (arandr)"   Exec exec arandr
++ "Toggle System Tray"        FuncToggleTray
++ "Reload ~/.Xresources"      Exec exec xrdb -nocpp -merge ~/.Xresources
+
+DestroyMenu MenuWallpapers
+AddToMenu MenuWallpapers
++ DynamicPopupAction PipeRead `$[FVWM_USERDIR]/scripts/menu-wallpapers.sh`
+
+DestroyMenu MenuPalettes
+AddToMenu MenuPalettes "COLOR PALETTES" Title
++ "Solaris CDE Classic (Crimson/Teal)" FuncSetPalette solaris-cde
++ "IBM AIX Workstation (Steel/Stone)"  FuncSetPalette aix-workstation
++ "SunOS Terracotta (Brick/Sand)"      FuncSetPalette solaris-terracotta
++ "Workstation Dark Slate (Graphite)"  FuncSetPalette motif-graphite
+
+DestroyMenu MenuBackdrops
+AddToMenu MenuBackdrops "CDE BACKDROPS" Title
++ "Weave (Classic CDE)"       FuncSetBackdrop weave
++ "Paver (Stone Brick)"       FuncSetBackdrop paver
++ "Lattice (Diamond Grid)"    FuncSetBackdrop lattice
++ "Circuit (Workstation)"     FuncSetBackdrop circuit
++ "Stipple (SunOS Classic)"   FuncSetBackdrop stipple
++ "Solid Color"               FuncSetBackdrop solid
+
+DestroyMenu MenuSettings
+AddToMenu MenuSettings "SYSTEM TOOLS" Title
++ "System Monitor (htop)"     Exec exec urxvt -title "System Monitor" -e htop
++ "Power & Battery Info"      Exec exec urxvt -title "Power & Battery" -geometry 64x14 -e sh -c 'acpi -V 2>/dev/null || upower -i $(upower -e | head -n1); echo ""; read -n 1 -p "Press any key to close..."'
++ "Display (arandr)"          Exec exec arandr
++ "Audio (pavucontrol)"       Exec exec pavucontrol
++ "Bluetooth (blueman)"       Exec exec blueman-manager
++ "Input Method (Fcitx5)"     Exec exec fcitx5-configtool
++ "Restart Fcitx5 Daemon"     Exec exec sh -c 'pkill fcitx5 2>/dev/null; sleep 0.2; fcitx5 -d'
++ "Toggle System Tray"        FuncToggleTray
++ "Files (pcmanfm)"           Exec exec pcmanfm
++ "NVIDIA Settings"           Exec exec nvidia-settings
++ ""                          Nop
++ "Screenshot (Full)"         Exec exec $[FVWM_USERDIR]/scripts/screenshot.sh menu-full
++ "Screenshot (Region)"       Exec exec $[FVWM_USERDIR]/scripts/screenshot.sh menu-region
+
+DestroyMenu MenuSession
+AddToMenu MenuSession "SESSION CONTROL" Title
++ "Session & Power Dialog..." FuncSessionDialog
++ ""                          Nop
++ "Lock Screen"               FuncLockScreen
++ "Restart FVWM3"             Restart
++ "Suspend"                   Exec exec sh -c '$HOME/.fvwm/scripts/lock-screen.sh & sleep 0.3; systemctl suspend'
++ ""                          Nop
++ "Reboot"                    Exec exec systemctl reboot
++ "Power Off"                 Exec exec systemctl poweroff
++ "Exit X Session"            FuncSessionDialog
+
+DestroyMenu MenuWindowOps
+AddToMenu MenuWindowOps "Window" Title
++ "Restore / Unshade"         FuncRestoreWindow
++ "Move"                      Move
++ "Resize"                    Resize
++ "Minimize (Iconify)"        Iconify
++ "Maximize"                  Maximize 100 100
++ "Fullscreen Toggle"         FuncToggleFullscreen
++ "Snap Left Half"            FuncSnapLeft
++ "Snap Right Half"           FuncSnapRight
++ "Shade"                     WindowShade
++ "Stick on All Workspaces"   Stick
++ "Send To Workspace"         Popup MenuSendToPage
++ ""                          Nop
++ "Close"                     Close
++ "Destroy"                   Destroy
+
+DestroyMenu MenuSendToPage
+AddToMenu MenuSendToPage "Send To" Title
++ "One · Main"                MoveToPage 0 0
++ "Two · Dev"                 MoveToPage 1 0
++ "Three · Web"               MoveToPage 0 1
++ "Four · Sys"                MoveToPage 1 1
+
+# 10. Helper Functions
+DestroyFunc FuncRunDmenu
+AddToFunc FuncRunDmenu
++ I Exec exec $[FVWM_USERDIR]/scripts/cde-dmenu.sh \
+    "$[infostore.dmenu_nb]" "$[infostore.dmenu_nf]" \
+    "$[infostore.dmenu_sb]" "$[infostore.dmenu_sf]"
+
+DestroyFunc FuncSetPalette
+AddToFunc FuncSetPalette
++ I PipeRead `$[FVWM_USERDIR]/scripts/set-palette.sh $0`
++ I Read $[FVWM_USERDIR]/palettes/$0.fvwm
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh restore "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
++ I Exec exec sh -c 'pkill -x urclock 2>/dev/null || true'
+
+DestroyFunc FuncSetWallpaper
+AddToFunc FuncSetWallpaper
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh wallpaper "$0" "$[page.nx]_$[page.ny]"
+
+DestroyFunc FuncSetBackdrop
+AddToFunc FuncSetBackdrop
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh backdrop "$0" "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
+
+DestroyFunc FuncTogglePerWorkspaceBg
+AddToFunc FuncTogglePerWorkspaceBg
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh toggle-per-ws "$[page.nx]_$[page.ny]" "$[infostore.bg_fg]" "$[infostore.bg_bg]"
+
+DestroyFunc FuncUpdateWorkspaceButtons
+AddToFunc FuncUpdateWorkspaceButtons
++ I SendToModule CDEFrontPanel ChangeButton ws0_0 Colorset 8
++ I SendToModule CDEFrontPanel ChangeButton ws1_0 Colorset 8
++ I SendToModule CDEFrontPanel ChangeButton ws0_1 Colorset 8
++ I SendToModule CDEFrontPanel ChangeButton ws1_1 Colorset 8
++ I SendToModule CDEFrontPanel ChangeButton ws$[page.nx]_$[page.ny] Colorset 7
+
+DestroyFunc FuncOnPageChange
+AddToFunc FuncOnPageChange
++ I FuncUpdateWorkspaceButtons
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh page "$[page.nx]_$[page.ny]" "$[infostore.bg_fg]" "$[infostore.bg_bg]"
+
+DestroyFunc FuncOnScreenChange
+AddToFunc FuncOnScreenChange
++ I All (CDEFrontPanel, CirculateHit) Move 50-50w -4p ewmhiwa
++ I All (FvwmPager, CirculateHit) Move -14p +14p ewmhiwa
++ I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh restore "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
+
+DestroyFunc FuncTogglePager
+AddToFunc FuncTogglePager
++ I All (FvwmPager) KillModule FvwmPager
++ I TestRc (NoMatch) Module FvwmPager 0 0
+
+DestroyFunc FuncToggleTray
+AddToFunc FuncToggleTray
++ I Exec exec $[FVWM_USERDIR]/scripts/toggle-tray.sh
+
+DestroyFunc FuncLockScreen
+AddToFunc FuncLockScreen
++ I Exec exec $[FVWM_USERDIR]/scripts/lock-screen.sh
+
+DestroyFunc FuncSessionDialog
+AddToFunc FuncSessionDialog
++ I All ("CDE Session Control", CirculateHit) Close
++ I Module FvwmScript $[FVWM_USERDIR]/scripts/FvwmScript-CDESession
+
+DestroyFunc FuncToggleFullscreen
+AddToFunc FuncToggleFullscreen
++ I ThisWindow (State 1) FuncLeaveFullscreen
++ I TestRc (NoMatch) FuncEnterFullscreen
+
+DestroyFunc FuncEnterFullscreen
+AddToFunc FuncEnterFullscreen
++ I State 1 true
++ I WindowStyle !Title, !Borders
++ I UpdateStyles
++ I Layer 0 6
++ I Maximize ewmhiwa 100 100
+
+DestroyFunc FuncLeaveFullscreen
+AddToFunc FuncLeaveFullscreen
++ I State 1 false
++ I WindowStyle Title, Borders
++ I UpdateStyles
++ I Layer default
++ I Maximize off
+
+DestroyFunc FuncSnapLeft
+AddToFunc FuncSnapLeft
++ I Maximize off
++ I Maximize 50 100
++ I Move 0 0
+
+DestroyFunc FuncSnapRight
+AddToFunc FuncSnapRight
++ I Maximize off
++ I Maximize 50 100
++ I Move -0 0
+
+DestroyFunc FuncSnapTop
+AddToFunc FuncSnapTop
++ I Maximize off
++ I Maximize 100 50
++ I Move 0 0
+
+DestroyFunc FuncSnapBottom
+AddToFunc FuncSnapBottom
++ I Maximize off
++ I Maximize 100 50
++ I Move 0 -92p
+
+DestroyFunc FuncVolumeUp
+AddToFunc FuncVolumeUp
++ I Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh vol-up
++ I Schedule 120 SendToModule FvwmScript-CDEStatus SendString 5 1 refresh
+
+DestroyFunc FuncVolumeDown
+AddToFunc FuncVolumeDown
++ I Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh vol-down
++ I Schedule 120 SendToModule FvwmScript-CDEStatus SendString 5 1 refresh
+
+DestroyFunc FuncVolumeMute
+AddToFunc FuncVolumeMute
++ I Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh vol-mute
++ I Schedule 120 SendToModule FvwmScript-CDEStatus SendString 5 1 refresh
+
+DestroyFunc FuncWindowMenuOrClose
+AddToFunc FuncWindowMenuOrClose
++ C Menu MenuWindowOps
++ D Close
+
+DestroyFunc FuncRestoreWindow
+AddToFunc FuncRestoreWindow
++ I ThisWindow (State 1) FuncLeaveFullscreen
++ I Iconify off
++ I WindowShade off
++ I Maximize off
+
+DestroyFunc MoveOrRaise
+AddToFunc MoveOrRaise
++ I Raise
++ M Move
++ D Maximize 100 100
+
+DestroyFunc ResizeOrRaise
+AddToFunc ResizeOrRaise
++ I Raise
++ M Resize
+
+DestroyFunc FuncIconAction
+AddToFunc FuncIconAction
++ C Focus
++ M Move
++ D DeiconifyAndRaise
+
+DestroyFunc DeiconifyAndRaise
+AddToFunc DeiconifyAndRaise
++ I Iconify off
++ I Raise
++ I Focus
+
+# 11. Mouse Bindings (Authentic Motif / CDE Interactions)
+# Root desktop background clicks
+Mouse 1 R A Menu MenuFvwmRoot
+Mouse 3 R A Menu MenuFvwmRoot
+Mouse 2 R A WindowList
+
+# Titlebar buttons: 1=Menu (double-click Close), 4=Iconify, 2=Maximize
+Mouse 1 1 A FuncWindowMenuOrClose
+Mouse 2 1 A Close
+Mouse 1 4 A Iconify
+Mouse 1 2 A Maximize 100 100
+Mouse 1 T A MoveOrRaise
+Mouse 3 T A Menu MenuWindowOps
+Mouse 2 T A WindowShade
+Mouse 1 FS A ResizeOrRaise
+
+# Desktop Iconified Windows: drag to move, double-click to restore, right-click menu
+Mouse 1 I A FuncIconAction
+Mouse 3 I A Menu MenuWindowOps
+
+# Alt + Left-click anywhere on window to move; Alt + Right-click to resize
+Mouse 1 W M Move
+Mouse 3 W M Resize
+
+# 12. Keyboard Shortcuts (Alt = M)
+Key Return A M  Exec exec $[infostore.terminal]
+Key d      A M  FuncRunDmenu
+Key b      A M  Exec exec $[infostore.browser]
+Key q      A M  Close
+Key q      A MS FuncSessionDialog
+Key f      A M  Maximize 100 100
+Key f      A MS FuncToggleFullscreen
+Key i      A M  Iconify
+Key s      A M  WindowShade
+Key p      A M  FuncTogglePager
+Key t      A M  FuncToggleTray
+Key l      A MS FuncLockScreen
+Key Tab    A M  WindowList Root c c NoDeskSort
+
+# Half-screen window snapping (Alt + Arrow keys)
+Key Left   A M  FuncSnapLeft
+Key Right  A M  FuncSnapRight
+Key Up     A M  FuncSnapTop
+Key Down   A M  FuncSnapBottom
+
+# Switch workspaces with Alt + 1..4
+Key 1 A M GotoPage 0 0
+Key 2 A M GotoPage 1 0
+Key 3 A M GotoPage 0 1
+Key 4 A M GotoPage 1 1
+
+# Move active window to workspace with Alt + Shift + 1..4
+Key 1 A MS MoveToPage 0 0
+Key 2 A MS MoveToPage 1 0
+Key 3 A MS MoveToPage 0 1
+Key 4 A MS MoveToPage 1 1
+
+# Audio & Backlight Keys (Laptop — instant Front Panel + OSD feedback)
+Key XF86AudioRaiseVolume  A N FuncVolumeUp
+Key XF86AudioLowerVolume  A N FuncVolumeDown
+Key XF86AudioMute         A N FuncVolumeMute
+Key XF86MonBrightnessUp   A N Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh bright-up
+Key XF86MonBrightnessDown A N Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh bright-down
+
+# Screenshots (Print = full screen, Shift+Print = region — saves file + clipboard + notifies)
+Key Print A N Exec exec $[FVWM_USERDIR]/scripts/screenshot.sh full
+Key Print A S Exec exec $[FVWM_USERDIR]/scripts/screenshot.sh region

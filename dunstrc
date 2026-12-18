@@ -1,0 +1,75 @@
+# ==============================================================================
+# CDE Workstation Dunst Configuration (auto-synced by ~/.fvwm/scripts/set-palette.sh)
+# ==============================================================================
+
+[global]
+    monitor = 0
+    follow = mouse
+    width = (240, 340)
+    height = (0, 220)
+    origin = top-right
+    offset = (14, 126)
+    scale = 0
+    notification_limit = 5
+
+    progress_bar = true
+    progress_bar_height = 10
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 160
+    progress_bar_max_width = 300
+    progress_bar_corner_radius = 0
+
+    indicate_hidden = yes
+    transparency = 0
+    separator_height = 2
+    padding = 8
+    horizontal_padding = 10
+    text_icon_padding = 8
+    frame_width = 2
+    frame_color = "#645f54"
+    gap_size = 6
+    separator_color = "#827c6e"
+    sort = yes
+
+    font = TeX Gyre Heros Bold 9
+    line_height = 2
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+
+    icon_position = left
+    min_icon_size = 24
+    max_icon_size = 36
+    corner_radius = 0
+
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#bfb9ab"
+    foreground = "#161412"
+    frame_color = "#645f54"
+    highlight = "#b34d47"
+    timeout = 4
+
+[urgency_normal]
+    background = "#cec9bc"
+    foreground = "#161412"
+    frame_color = "#645f54"
+    highlight = "#b34d47"
+    timeout = 6
+
+[urgency_critical]
+    background = "#b34d47"
+    foreground = "#ffffff"
+    frame_color = "#61221e"
+    highlight = "#ffffff"
+    timeout = 0

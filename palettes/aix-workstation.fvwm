@@ -1,0 +1,37 @@
+# ==============================================================================
+# Palette: IBM AIX Workstation (RS/6000 Classic Steel Blue & Stone)
+# ==============================================================================
+InfoStoreAdd palette_name "IBM AIX Workstation"
+InfoStoreAdd bg_bg        "#3b536b"
+InfoStoreAdd bg_fg        "#4b6782"
+InfoStoreAdd dmenu_nb     "#b8bcc4"
+InfoStoreAdd dmenu_nf     "#111111"
+InfoStoreAdd dmenu_sb     "#3a6591"
+InfoStoreAdd dmenu_sf     "#ffffff"
+InfoStoreAdd clock_bg     "#e0e2e6"
+InfoStoreAdd clock_fg     "#14181e"
+
+# 0: Menus & Dialogs
+Colorset 0  fg #101216, bg #c6cad2, hi #f0f2f6, sh #686d76, Plain
+# 1: Active Window Titlebar & Border (IBM Workstation Cobalt-Steel)
+Colorset 1  fg #ffffff, bg #3a6591, hi #7aa6d1, sh #1c354f, Plain
+# 2: Inactive Window Titlebar & Border (AIX Stone Grey)
+Colorset 2  fg #1a1d22, bg #b4b8c0, hi #e2e5ea, sh #60646c, Plain
+# 3: Active Menu Item Highlight
+Colorset 3  fg #ffffff, bg #3a6591, hi #7aa6d1, sh #1c354f, Plain
+# 4: Pager Background (Deep AIX Steel)
+Colorset 4  fg #e8eef4, bg #2e4254, hi #64829e, sh #16222e, Plain
+# 5: Front Panel Main Body
+Colorset 5  fg #14161a, bg #b4b8c0, hi #e4e7ec, sh #5e626a, Plain
+# 6: Front Panel Buttons & Subpanel Triggers
+Colorset 6  fg #14161a, bg #c2c6ce, hi #eef0f4, sh #666b73, Plain
+# 7: Front Panel Active Workspace Button (IBM Blue Accent)
+Colorset 7  fg #ffffff, bg #3a6591, hi #7aa6d1, sh #1c354f, Plain
+# 8: Front Panel Inactive Workspace Button
+Colorset 8  fg #181a1e, bg #9ca2ac, hi #cdd2da, sh #525760, Plain
+# 9: Front Panel Side Handles & Recessed Wells
+Colorset 9  fg #f0f4f8, bg #7c8594, hi #b2bac7, sh #3d434d, Plain
+# 10: Desktop Icon Titles & Icon Box
+Colorset 10 fg #ffffff, bg #48637d, hi #7f9bb5, sh #223344, Plain
+# 11: Calendar / Telemetry Recessed Surface
+Colorset 11 fg #14181e, bg #e0e2e6, hi #ffffff, sh #747a84, Plain

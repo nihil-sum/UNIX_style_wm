@@ -1,0 +1,16 @@
+# ==============================================================================
+# CDE Workstation System Tray (stalonetray) — auto-synced by set-palette.sh
+# ==============================================================================
+decorations none
+transparent false
+background "#bfb9ab"
+geometry 5x1-14+124
+grow_gravity E
+icon_gravity E
+icon_size 20
+slot_size 24
+kludges force_icons_size
+sticky true
+skip_taskbar true
+window_type normal
+window_layer normal

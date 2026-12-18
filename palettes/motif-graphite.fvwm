@@ -1,0 +1,37 @@
+# ==============================================================================
+# Palette: Workstation Dark Slate (Low-Glare Console / SGI-AIX Graphite)
+# ==============================================================================
+InfoStoreAdd palette_name "Workstation Dark Slate"
+InfoStoreAdd bg_bg        "#242d36"
+InfoStoreAdd bg_fg        "#2f3b47"
+InfoStoreAdd dmenu_nb     "#464d56"
+InfoStoreAdd dmenu_nf     "#e4e8ee"
+InfoStoreAdd dmenu_sb     "#46759c"
+InfoStoreAdd dmenu_sf     "#ffffff"
+InfoStoreAdd clock_bg     "#323942"
+InfoStoreAdd clock_fg     "#d8e2ec"
+
+# 0: Menus & Dialogs
+Colorset 0  fg #e8ecf0, bg #48505a, hi #76808c, sh #22262b, Plain
+# 1: Active Window Titlebar & Border (Steel Cyan)
+Colorset 1  fg #ffffff, bg #46759c, hi #7db0d8, sh #213d54, Plain
+# 2: Inactive Window Titlebar & Border
+Colorset 2  fg #c8d0d8, bg #404750, hi #6c7580, sh #1d2126, Plain
+# 3: Active Menu Item Highlight
+Colorset 3  fg #ffffff, bg #46759c, hi #7db0d8, sh #213d54, Plain
+# 4: Pager Background
+Colorset 4  fg #dce4ec, bg #1f272e, hi #4e5d6b, sh #0e1317, Plain
+# 5: Front Panel Main Body
+Colorset 5  fg #e4e8ee, bg #424952, hi #6f7884, sh #1e2228, Plain
+# 6: Front Panel Buttons & Subpanel Triggers
+Colorset 6  fg #e8ecf0, bg #4e5661, hi #7c8694, sh #262b30, Plain
+# 7: Front Panel Active Workspace Button
+Colorset 7  fg #ffffff, bg #46759c, hi #7db0d8, sh #213d54, Plain
+# 8: Front Panel Inactive Workspace Button
+Colorset 8  fg #ccd4dc, bg #363d45, hi #5f6873, sh #181c20, Plain
+# 9: Front Panel Side Handles
+Colorset 9  fg #e8ecf0, bg #2e343c, hi #565f6b, sh #14171c, Plain
+# 10: Desktop Icon Titles & Icon Box
+Colorset 10 fg #eef2f6, bg #354757, hi #627a8f, sh #19232c, Plain
+# 11: Calendar / Telemetry Recessed Surface
+Colorset 11 fg #d8e2ec, bg #2e353d, hi #58626e, sh #161a1f, Plain

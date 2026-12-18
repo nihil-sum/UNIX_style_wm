@@ -1,0 +1,7 @@
+# Runtime / transient state
+.BGdefault
+background.mode
+background.ws.*.mode
+per-workspace-bg.enabled
+palettes/current.fvwm
+backdrops/current.xbm

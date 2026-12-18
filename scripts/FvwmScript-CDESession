@@ -1,0 +1,154 @@
+WindowTitle {CDE Session Control}
+WindowSize  370 208
+Colorset    0
+Font        "xft:TeX Gyre Heros:bold:size=10"
+
+Widget 1
+Property
+ Position 6 6
+ Size 358 26
+ Colorset 1
+ Font "xft:TeX Gyre Heros:bold:size=10"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {WORKSTATION SESSION & POWER CONTROL}
+Main
+ Case message of
+  SingleClic :
+  Begin
+  End
+End
+
+Widget 2
+Property
+ Position 12 40
+ Size 346 22
+ Colorset 0
+ Font "xft:TeX Gyre Heros:size=9"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {Choose an action to perform, or Cancel to return to your session:}
+Main
+ Case message of
+  SingleClic :
+  Begin
+  End
+End
+
+Widget 3
+Property
+ Position 12 72
+ Size 110 34
+ Colorset 6
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Lock Screen}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {FuncLockScreen}
+   Quit
+  End
+End
+
+Widget 4
+Property
+ Position 130 72
+ Size 110 34
+ Colorset 6
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Restart WM}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Restart}
+   Quit
+  End
+End
+
+Widget 5
+Property
+ Position 248 72
+ Size 110 34
+ Colorset 6
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Suspend}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec sh -c '$HOME/.fvwm/scripts/lock-screen.sh & sleep 0.3; systemctl suspend'}
+   Quit
+  End
+End
+
+Widget 6
+Property
+ Position 12 114
+ Size 110 34
+ Colorset 6
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Exit X11}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Quit}
+   Quit
+  End
+End
+
+Widget 7
+Property
+ Position 130 114
+ Size 110 34
+ Colorset 6
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Reboot}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec systemctl reboot}
+   Quit
+  End
+End
+
+Widget 8
+Property
+ Position 248 114
+ Size 110 34
+ Colorset 1
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Power Off}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec systemctl poweroff}
+   Quit
+  End
+End
+
+Widget 9
+Property
+ Position 125 162
+ Size 120 34
+ Colorset 8
+ Font "xft:TeX Gyre Heros:bold:size=9"
+ Type PushButton
+ Title {Cancel}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Quit
+  End
+End

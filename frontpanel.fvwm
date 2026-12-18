@@ -1,0 +1,139 @@
+# ==============================================================================
+# Solaris / IBM AIX CDE Authentic Front Panel (FvwmButtons)
+# ==============================================================================
+
+DestroyModuleConfig CDEFrontPanel: *
+*CDEFrontPanel: Geometry 990x84+0-4
+*CDEFrontPanel: Colorset 5
+*CDEFrontPanel: ActiveColorset 6
+*CDEFrontPanel: Frame 2
+*CDEFrontPanel: Padding 2 2
+*CDEFrontPanel: BoxSize smart
+*CDEFrontPanel: Rows 1
+*CDEFrontPanel: Columns 55
+*CDEFrontPanel: Font "xft:TeX Gyre Heros:bold:size=8"
+
+# 1. Left Textured CDE Panel Handle (Click: Root Menu, Right-click: Raise/Lower)
+*CDEFrontPanel: (1x1, Colorset 9, Frame 2, Padding 0 0, \
+    Icon handle-grip.xpm, \
+    Action(Mouse 1) `Menu MenuFvwmRoot Rectangle $widthx$height+$left+$top 0 -100m`, \
+    Action(Mouse 2) `Move`, \
+    Action(Mouse 3) `RaiseLower`)
+
+# 2. Classic X11 Analog Workstation Clock (urclock via dynamic palette wrapper)
+*CDEFrontPanel: (4x1, Colorset 11, Frame -2, Padding 3 3, \
+    Swallow (NoHints, Respawn, UseOld) "rclock" \
+    `Exec exec $[FVWM_USERDIR]/scripts/launch-clock.sh`)
+
+# 3. Classic CDE Calendar Date Tile (FvwmScript)
+*CDEFrontPanel: (4x1, Colorset 11, Frame -2, Padding 1 1, \
+    Swallow (NoHints, Respawn, UseOld) "CDECalendar" \
+    `Module FvwmScript $[FVWM_USERDIR]/scripts/FvwmScript-CDECalendar`)
+
+# 4. Launcher: Terminal + Subpanel Drawer
+*CDEFrontPanel: (4x1, Container(Columns 1, Rows 5, Frame 0, Padding 0 0))
+*CDEFrontPanel: (1x1, Colorset 6, Frame 1, Padding 0 0, \
+    Icon subpanel-arrow.xpm, \
+    Action(Mouse 1) `Menu MenuSubTerminal Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (1x4, Colorset 6, Frame 2, Padding 2 2, \
+    Icon terminal.xpm, Title "Term", \
+    Action(Mouse 1) `Exec exec $[infostore.terminal]`, \
+    Action(Mouse 3) `Menu MenuSubTerminal Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (End)
+
+# 5. Launcher: File Manager + Subpanel Drawer
+*CDEFrontPanel: (4x1, Container(Columns 1, Rows 5, Frame 0, Padding 0 0))
+*CDEFrontPanel: (1x1, Colorset 6, Frame 1, Padding 0 0, \
+    Icon subpanel-arrow.xpm, \
+    Action(Mouse 1) `Menu MenuSubFiles Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (1x4, Colorset 6, Frame 2, Padding 2 2, \
+    Icon files.xpm, Title "Files", \
+    Action(Mouse 1) `Exec exec pcmanfm`, \
+    Action(Mouse 3) `Menu MenuSubFiles Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (End)
+
+# 6. Launcher: Web & Network + Subpanel Drawer
+*CDEFrontPanel: (4x1, Container(Columns 1, Rows 5, Frame 0, Padding 0 0))
+*CDEFrontPanel: (1x1, Colorset 6, Frame 1, Padding 0 0, \
+    Icon subpanel-arrow.xpm, \
+    Action(Mouse 1) `Menu MenuSubNet Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (1x4, Colorset 6, Frame 2, Padding 2 2, \
+    Icon web.xpm, Title "Web", \
+    Action(Mouse 1) `Exec exec $[infostore.browser]`, \
+    Action(Mouse 3) `Menu MenuSubNet Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (End)
+
+# 7. Central Recessed CDE Workspace Switcher Bay (Lock / 4 Workspaces / Exit)
+*CDEFrontPanel: (16x1, Container(Columns 16, Rows 2, Frame -2, Padding 3 3, Colorset 9))
+# Row 1: Lock | Workspace One | Workspace Two | Exit
+*CDEFrontPanel: (2x1, Colorset 6, Frame 1, Padding 2 2, \
+    Icon lock.xpm, \
+    Action(Mouse 1) `FuncLockScreen`)
+*CDEFrontPanel: (6x1, Id ws0_0, Colorset 7, Frame 2, Padding 2 2, \
+    Font "xft:TeX Gyre Heros:bold:size=9", \
+    Title "One · Main", \
+    Action(Mouse 1) `GotoPage 0 0`)
+*CDEFrontPanel: (6x1, Id ws1_0, Colorset 8, Frame 2, Padding 2 2, \
+    Font "xft:TeX Gyre Heros:bold:size=9", \
+    Title "Two · Dev", \
+    Action(Mouse 1) `GotoPage 1 0`)
+*CDEFrontPanel: (2x1, Colorset 6, Frame 1, Padding 2 2, \
+    Icon exit.xpm, \
+    Action(Mouse 1) `FuncSessionDialog`, \
+    Action(Mouse 3) `Menu MenuSession Rectangle $widthx$height+$left+$top 0 -100m`)
+# Row 2: Pager Toggle | Workspace Three | Workspace Four | Window List
+*CDEFrontPanel: (2x1, Colorset 6, Frame 1, Padding 2 2, \
+    Icon pager.xpm, \
+    Action(Mouse 1) `FuncTogglePager`)
+*CDEFrontPanel: (6x1, Id ws0_1, Colorset 8, Frame 2, Padding 2 2, \
+    Font "xft:TeX Gyre Heros:bold:size=9", \
+    Title "Three · Web", \
+    Action(Mouse 1) `GotoPage 0 1`)
+*CDEFrontPanel: (6x1, Id ws1_1, Colorset 8, Frame 2, Padding 2 2, \
+    Font "xft:TeX Gyre Heros:bold:size=9", \
+    Title "Four · Sys", \
+    Action(Mouse 1) `GotoPage 1 1`)
+*CDEFrontPanel: (2x1, Colorset 6, Frame 1, Padding 2 2, \
+    Icon winlist.xpm, \
+    Action(Mouse 1) `WindowList Root c c NoDeskSort`)
+*CDEFrontPanel: (End)
+
+# 8. Launcher: Style Manager (Palettes & Backdrops) + Subpanel Drawer
+*CDEFrontPanel: (4x1, Container(Columns 1, Rows 5, Frame 0, Padding 0 0))
+*CDEFrontPanel: (1x1, Colorset 6, Frame 1, Padding 0 0, \
+    Icon subpanel-arrow.xpm, \
+    Action(Mouse 1) `Menu MenuStyleManager Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (1x4, Colorset 6, Frame 2, Padding 2 2, \
+    Icon style.xpm, Title "Style", \
+    Action(Mouse 1) `Menu MenuStyleManager Rectangle $widthx$height+$left+$top 0 -100m`, \
+    Action(Mouse 3) `Exec exec lxappearance`)
+*CDEFrontPanel: (End)
+
+# 9. Launcher: System Tools + Subpanel Drawer
+*CDEFrontPanel: (4x1, Container(Columns 1, Rows 5, Frame 0, Padding 0 0))
+*CDEFrontPanel: (1x1, Colorset 6, Frame 1, Padding 0 0, \
+    Icon subpanel-arrow.xpm, \
+    Action(Mouse 1) `Menu MenuSettings Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (1x4, Colorset 6, Frame 2, Padding 2 2, \
+    Icon tools.xpm, Title "Tools", \
+    Action(Mouse 1) `Exec exec $[infostore.terminal] -title "System Monitor" -e htop`, \
+    Action(Mouse 3) `Menu MenuSettings Rectangle $widthx$height+$left+$top 0 -100m`)
+*CDEFrontPanel: (End)
+
+# 10. Workstation Live Telemetry Strip (CPU / MEM / BAT / VOL)
+*CDEFrontPanel: (9x1, Colorset 11, Frame -2, Padding 1 1, \
+    Swallow (NoHints, Respawn, UseOld) "CDEStatus" \
+    `Module FvwmScript $[FVWM_USERDIR]/scripts/FvwmScript-CDEStatus`)
+
+# 11. Right Textured CDE Panel Handle
+*CDEFrontPanel: (1x1, Colorset 9, Frame 2, Padding 0 0, \
+    Icon handle-grip.xpm, \
+    Action(Mouse 1) `Menu MenuFvwmRoot Rectangle $widthx$height+$left+$top 0 -100m`, \
+    Action(Mouse 2) `Move`, \
+    Action(Mouse 3) `RaiseLower`)
+
+# Window Style for CDEFrontPanel
+Style "CDEFrontPanel" \
+    NoTitle, NoHandles, Sticky, WindowListSkip, CirculateSkip, \
+    BorderWidth 3, HandleWidth 3, FixedSize, \
+    NeverFocus, Layer 0 4

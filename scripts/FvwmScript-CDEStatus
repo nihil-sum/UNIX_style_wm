@@ -1,0 +1,151 @@
+WindowTitle {CDEStatus}
+WindowSize  154 74
+Colorset    11
+Font        "xft:Terminus:bold:size=8:antialias=false"
+
+Init
+ Begin
+  Set $Net = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh net} 1 -1)
+  Set $Im  = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh im} 1 -1)
+  Set $Cpu = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh cpu} 1 -1)
+  Set $Mem = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh mem} 1 -1)
+  Set $Bat = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh bat} 1 -1)
+  Set $Vol = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh vol} 1 -1)
+  ChangeTitle 1 $Net
+  ChangeTitle 6 $Im
+  ChangeTitle 2 $Cpu
+  ChangeTitle 3 $Mem
+  ChangeTitle 4 $Bat
+  ChangeTitle 5 $Vol
+ End
+
+PeriodicTasks
+ Begin
+  If (RemainderOfDiv (GetTime) 2)==0 Then
+   Begin
+    Set $Im = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh im} 1 -1)
+    ChangeTitle 6 $Im
+   End
+  If (RemainderOfDiv (GetTime) 5)==0 Then
+   Begin
+    Set $Net = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh net} 1 -1)
+    Set $Cpu = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh cpu} 1 -1)
+    Set $Mem = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh mem} 1 -1)
+    Set $Bat = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh bat} 1 -1)
+    Set $Vol = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh vol} 1 -1)
+    ChangeTitle 1 $Net
+    ChangeTitle 2 $Cpu
+    ChangeTitle 3 $Mem
+    ChangeTitle 4 $Bat
+    ChangeTitle 5 $Vol
+   End
+ End
+
+Widget 1
+Property
+ Position 1 1
+ Size 104 17
+ Colorset 9
+ Font "xft:TeX Gyre Heros:bold:size=8"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {NET ---}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec urxvt -title "Network Manager" -e nmtui}
+  End
+End
+
+Widget 6
+Property
+ Position 106 1
+ Size 47 17
+ Colorset 1
+ Font "xft:Terminus:bold:size=8:antialias=false"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {IM:EN}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec fcitx5-remote -t}
+   Set $Im = (GetOutput {exec sh -c 'sleep 0.1; ~/.fvwm/scripts/sysinfo.sh im'} 1 -1)
+   ChangeTitle 6 $Im
+  End
+End
+
+Widget 2
+Property
+ Position 3 21
+ Size 72 24
+ Colorset 11
+ Font "xft:Terminus:bold:size=8:antialias=false"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {CPU 0.0}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec urxvt -title "System Monitor" -e htop}
+  End
+End
+
+Widget 3
+Property
+ Position 79 21
+ Size 72 24
+ Colorset 11
+ Font "xft:Terminus:bold:size=8:antialias=false"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {MEM  0%}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec urxvt -title "System Monitor" -e htop}
+  End
+End
+
+Widget 4
+Property
+ Position 3 48
+ Size 72 24
+ Colorset 11
+ Font "xft:Terminus:bold:size=8:antialias=false"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {PWR AC}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec urxvt -title "Power & Battery" -geometry 64x14 -e sh -c 'acpi -V 2>/dev/null || upower -i $(upower -e | head -n1); echo ""; read -n 1 -p "Press any key to close..."'}
+  End
+End
+
+Widget 5
+Property
+ Position 79 48
+ Size 72 24
+ Colorset 11
+ Font "xft:Terminus:bold:size=8:antialias=false"
+ Type ItemDraw
+ Flags NoReliefString
+ Title {VOL ---}
+Main
+ Case message of
+  SingleClic :
+  Begin
+   Do {Exec exec pavucontrol}
+  End
+  1 :
+  Begin
+   Set $Vol = (GetOutput {exec ~/.fvwm/scripts/sysinfo.sh vol} 1 -1)
+   ChangeTitle 5 $Vol
+  End
+End
