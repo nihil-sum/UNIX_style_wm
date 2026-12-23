@@ -7,7 +7,7 @@ ImagePath $[FVWM_USERDIR]/icons:$[FVWM_USERDIR]/backdrops:+
 
 InfoStoreAdd terminal urxvt
 InfoStoreAdd browser  firefox
-InfoStoreAdd filemgr  pcmanfm
+InfoStoreAdd filemgr  "$[FVWM_USERDIR]/scripts/launch-xfile.sh"
 
 # Classic 2x2 Virtual Workspace Grid (CDE Workspaces One..Four)
 DesktopSize 2x2
@@ -21,8 +21,7 @@ OpaqueMoveSize 100
 SnapAttraction 8 SameType Screen
 MoveThreshold 3
 
-# Reserve bottom space for the CDE Front Panel so maximized windows stay clear
-EwmhBaseStruts 0 0 0 92
+# Per-monitor bottom struts (92px for each screen's CDE Front Panel) are set dynamically by sync-panels.sh
 
 # Classic X11 Workstation Cursors
 CursorStyle ROOT    left_ptr
@@ -63,9 +62,13 @@ Style "firefox*"         Icon web.xpm
 Style "Navigator"        Icon web.xpm
 Style "clash-verge*"     Icon web.xpm
 Style "Pcmanfm"          Icon files.xpm
+Style "XFile"            Icon files.xpm
+Style "xfile*"           Icon files.xpm
 Style "Arandr"           Icon tools.xpm
 Style "Pavucontrol"      Icon tools.xpm
 Style "fcitx5-config-qt" Icon tools.xpm
+Style "qtalarm"          Icon tools.xpm
+Style "QTalarm"          Icon tools.xpm
 Style "wechat*"          Icon chat.xpm
 Style "WeChat*"          Icon chat.xpm
 Style "qq*"              Icon chat.xpm
@@ -146,19 +149,17 @@ DestroyModuleConfig FvwmEvent-CDE: *
 DestroyFunc StartFunction
 AddToFunc StartFunction
 + I Test (Restart) Exec exec xrdb -nocpp -merge ~/.Xresources
++ I Test (Restart) Exec exec sh -c '[ -r "$HOME/.fvwm/xfile-colors.xrdb" ] && xrdb -nocpp -merge "$HOME/.fvwm/xfile-colors.xrdb"'
 + I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh restore "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
-+ I Module FvwmEvent FvwmEvent-CDE
-+ I Module FvwmButtons CDEFrontPanel
-+ I Wait CDEFrontPanel
-+ I All (CDEFrontPanel) Move 50-50w -4p ewmhiwa
-+ I FuncUpdateWorkspaceButtons
 + I Module FvwmPager 0 0
++ I PipeRead `$[FVWM_USERDIR]/scripts/sync-panels.sh`
++ I Module FvwmEvent FvwmEvent-CDE
 
 # 9. Menus (Workspace Root Menu & CDE Front Panel Subpanels)
 DestroyMenu MenuFvwmRoot
 AddToMenu MenuFvwmRoot "WORKSPACE MENU" Title
 + "Terminal (urxvt)"     Exec exec $[infostore.terminal]
-+ "Files (pcmanfm)"      Exec exec $[infostore.filemgr]
++ "Files (XFile)"        Exec exec $[infostore.filemgr] ~
 + "Web (Firefox)"        Exec exec $[infostore.browser]
 + "Run Command (dmenu)"  FuncRunDmenu
 + ""                     Nop
@@ -183,12 +184,14 @@ AddToMenu MenuSubTerminal "TERMINALS" Title
 + "System Monitor (htop)"     Exec exec urxvt -title "System Monitor" -e htop
 + "Network Manager (nmtui)"   Exec exec urxvt -title "Network Manager" -e nmtui
 + "Calendar (cal -3)"         Exec exec urxvt -title "Calendar" -geometry 68x16 -e sh -c 'cal -3; echo ""; read -n 1 -p "Press any key to close..."'
++ "Alarm Clock (QTalarm)"     Exec exec qtalarm --toggleOnDup
 
 DestroyMenu MenuSubFiles
 AddToMenu MenuSubFiles "FILES & OFFICE" Title
-+ "File Manager (pcmanfm)"    Exec exec pcmanfm
-+ "Home Directory"            Exec exec pcmanfm ~
-+ "Downloads"                 Exec exec pcmanfm ~/Downloads
++ "File Manager (XFile)"      Exec exec $[infostore.filemgr] ~
++ "Home Directory"            Exec exec $[infostore.filemgr] ~
++ "Downloads"                 Exec exec $[infostore.filemgr] ~/Downloads
++ "PCManFM (GTK fallback)"    Exec exec pcmanfm
 + ""                          Nop
 + "WPS Writer (wps)"          Exec exec wps
 + "WPS Spreadsheets (et)"     Exec exec et
@@ -248,10 +251,11 @@ AddToMenu MenuSettings "SYSTEM TOOLS" Title
 + "Display (arandr)"          Exec exec arandr
 + "Audio (pavucontrol)"       Exec exec pavucontrol
 + "Bluetooth (blueman)"       Exec exec blueman-manager
++ "Alarm Clock (QTalarm)"     Exec exec qtalarm --toggleOnDup
 + "Input Method (Fcitx5)"     Exec exec fcitx5-configtool
 + "Restart Fcitx5 Daemon"     Exec exec sh -c 'pkill fcitx5 2>/dev/null; sleep 0.2; fcitx5 -d'
 + "Toggle System Tray"        FuncToggleTray
-+ "Files (pcmanfm)"           Exec exec pcmanfm
++ "Files (XFile)"             Exec exec $[infostore.filemgr] ~
 + "NVIDIA Settings"           Exec exec nvidia-settings
 + ""                          Nop
 + "Screenshot (Full)"         Exec exec $[FVWM_USERDIR]/scripts/screenshot.sh menu-full
@@ -305,7 +309,7 @@ AddToFunc FuncSetPalette
 + I PipeRead `$[FVWM_USERDIR]/scripts/set-palette.sh $0`
 + I Read $[FVWM_USERDIR]/palettes/$0.fvwm
 + I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh restore "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
-+ I Exec exec sh -c 'pkill -x urclock 2>/dev/null || true'
++ I Exec exec sh -c 'for p in $(pgrep -x urclock 2>/dev/null); do kill "$p" 2>/dev/null || true; sleep 0.4; done'
 
 DestroyFunc FuncSetWallpaper
 AddToFunc FuncSetWallpaper
@@ -321,11 +325,11 @@ AddToFunc FuncTogglePerWorkspaceBg
 
 DestroyFunc FuncUpdateWorkspaceButtons
 AddToFunc FuncUpdateWorkspaceButtons
-+ I SendToModule CDEFrontPanel ChangeButton ws0_0 Colorset 8
-+ I SendToModule CDEFrontPanel ChangeButton ws1_0 Colorset 8
-+ I SendToModule CDEFrontPanel ChangeButton ws0_1 Colorset 8
-+ I SendToModule CDEFrontPanel ChangeButton ws1_1 Colorset 8
-+ I SendToModule CDEFrontPanel ChangeButton ws$[page.nx]_$[page.ny] Colorset 7
++ I SendToModule CDEFrontPanel* ChangeButton ws0_0 Colorset 8
++ I SendToModule CDEFrontPanel* ChangeButton ws1_0 Colorset 8
++ I SendToModule CDEFrontPanel* ChangeButton ws0_1 Colorset 8
++ I SendToModule CDEFrontPanel* ChangeButton ws1_1 Colorset 8
++ I SendToModule CDEFrontPanel* ChangeButton ws$[page.nx]_$[page.ny] Colorset 7
 
 DestroyFunc FuncOnPageChange
 AddToFunc FuncOnPageChange
@@ -334,14 +338,24 @@ AddToFunc FuncOnPageChange
 
 DestroyFunc FuncOnScreenChange
 AddToFunc FuncOnScreenChange
-+ I All (CDEFrontPanel, CirculateHit) Move 50-50w -4p ewmhiwa
-+ I All (FvwmPager, CirculateHit) Move -14p +14p ewmhiwa
++ I Deschedule 999
++ I Schedule 300 999 FuncSyncLayout
+
+DestroyFunc FuncSyncLayout
+AddToFunc FuncSyncLayout
++ I PipeRead `$[FVWM_USERDIR]/scripts/sync-panels.sh`
 + I Exec exec $[FVWM_USERDIR]/scripts/set-backdrop.sh restore "$[infostore.bg_fg]" "$[infostore.bg_bg]" "$[page.nx]_$[page.ny]"
 
 DestroyFunc FuncTogglePager
 AddToFunc FuncTogglePager
 + I All (FvwmPager) KillModule FvwmPager
-+ I TestRc (NoMatch) Module FvwmPager 0 0
++ I TestRc (NoMatch) FuncShowPager
+
+DestroyFunc FuncShowPager
+AddToFunc FuncShowPager
++ I Module FvwmPager 0 0
++ I Wait FvwmPager
++ I All (FvwmPager, CirculateHit) Move screen $[monitor.primary] -14p +14p ewmhiwa
 
 DestroyFunc FuncToggleTray
 AddToFunc FuncToggleTray
@@ -381,40 +395,40 @@ DestroyFunc FuncSnapLeft
 AddToFunc FuncSnapLeft
 + I Maximize off
 + I Maximize 50 100
-+ I Move 0 0
++ I Move screen $[w.screen] 0 0
 
 DestroyFunc FuncSnapRight
 AddToFunc FuncSnapRight
 + I Maximize off
 + I Maximize 50 100
-+ I Move -0 0
++ I Move screen $[w.screen] -0 0
 
 DestroyFunc FuncSnapTop
 AddToFunc FuncSnapTop
 + I Maximize off
 + I Maximize 100 50
-+ I Move 0 0
++ I Move screen $[w.screen] 0 0
 
 DestroyFunc FuncSnapBottom
 AddToFunc FuncSnapBottom
 + I Maximize off
 + I Maximize 100 50
-+ I Move 0 -92p
++ I Move screen $[w.screen] 0 -92p
 
 DestroyFunc FuncVolumeUp
 AddToFunc FuncVolumeUp
 + I Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh vol-up
-+ I Schedule 120 SendToModule FvwmScript-CDEStatus SendString 5 1 refresh
++ I Schedule 120 SendToModule FvwmScript-CDEStatus* SendString 5 1 refresh
 
 DestroyFunc FuncVolumeDown
 AddToFunc FuncVolumeDown
 + I Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh vol-down
-+ I Schedule 120 SendToModule FvwmScript-CDEStatus SendString 5 1 refresh
++ I Schedule 120 SendToModule FvwmScript-CDEStatus* SendString 5 1 refresh
 
 DestroyFunc FuncVolumeMute
 AddToFunc FuncVolumeMute
 + I Exec exec $[FVWM_USERDIR]/scripts/media-ctl.sh vol-mute
-+ I Schedule 120 SendToModule FvwmScript-CDEStatus SendString 5 1 refresh
++ I Schedule 120 SendToModule FvwmScript-CDEStatus* SendString 5 1 refresh
 
 DestroyFunc FuncWindowMenuOrClose
 AddToFunc FuncWindowMenuOrClose
@@ -487,6 +501,7 @@ Key i      A M  Iconify
 Key s      A M  WindowShade
 Key p      A M  FuncTogglePager
 Key t      A M  FuncToggleTray
+Key a      A M  Exec exec qtalarm --toggleOnDup
 Key l      A MS FuncLockScreen
 Key Tab    A M  WindowList Root c c NoDeskSort
 

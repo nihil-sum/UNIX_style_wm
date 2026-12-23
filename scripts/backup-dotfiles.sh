@@ -1,11 +1,12 @@
 #!/bin/sh
-# Sync ~/.xinitrc, ~/.Xresources, and CDE theme snapshots into ~/.fvwm/dotfiles-backup/ and commit
+# Sync ~/.xinitrc, ~/.xprofile, ~/.Xresources, and CDE theme snapshots into ~/.fvwm/dotfiles-backup/ and commit
 set -e
 REPO="$HOME/.fvwm"
 SNAP="$REPO/dotfiles-backup"
 mkdir -p "$SNAP"
 
 [ -f "$HOME/.xinitrc" ] && cp "$HOME/.xinitrc" "$SNAP/xinitrc"
+[ -f "$HOME/.xprofile" ] && cp "$HOME/.xprofile" "$SNAP/xprofile"
 [ -f "$HOME/.Xresources" ] && cp "$HOME/.Xresources" "$SNAP/Xresources"
 
 cd "$REPO"

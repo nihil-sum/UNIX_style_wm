@@ -5,6 +5,7 @@ FCITX_THEME="$HOME/.local/share/fcitx5/themes/cde-workstation/theme.conf"
 DUNST_CONF="$HOME/.fvwm/dunstrc"
 TRAY_CONF="$HOME/.fvwm/stalonetrayrc"
 GTK_THEME_DIR="$HOME/.local/share/themes/CDE-Workstation"
+XFILE_XRDB="$HOME/.fvwm/xfile-colors.xrdb"
 NAME="${1:-solaris-cde}"
 
 if [ -f "$PALETTE_DIR/$NAME.fvwm" ]; then
@@ -16,21 +17,25 @@ case "$NAME" in
         BG="#c2c5d4"; BG2="#aeb2c3"; TROUGH="#969bae"; BASE="#eef0f6"; FG="#101014"
         BD="#5c606e"; HI_BEVEL="#edeef5"; SH_BEVEL="#5c606e"
         ACCENT="#b24d7a"; ACCENT_HI="#de90b2"; ACCENT_SH="#5e223d"; SEP="#787c8c"
+        XFILE_SEL="#d8aec2"
         ;;
     aix-workstation)
         BG="#c6cad2"; BG2="#b4b8c0"; TROUGH="#9ca2ac"; BASE="#f0f2f6"; FG="#101216"
         BD="#5e626a"; HI_BEVEL="#f0f2f6"; SH_BEVEL="#5e626a"
         ACCENT="#3a6591"; ACCENT_HI="#7aa6d1"; ACCENT_SH="#1c354f"; SEP="#787d88"
+        XFILE_SEL="#9ebcd8"
         ;;
     motif-graphite)
         BG="#48505a"; BG2="#404750"; TROUGH="#2e343c"; BASE="#2b3138"; FG="#e8ecf0"
         BD="#22262b"; HI_BEVEL="#76808c"; SH_BEVEL="#1d2126"
         ACCENT="#46759c"; ACCENT_HI="#7db0d8"; ACCENT_SH="#213d54"; SEP="#646d78"
+        XFILE_SEL="#3d6587"
         ;;
     solaris-terracotta|*)
         BG="#cec9bc"; BG2="#bfb9ab"; TROUGH="#a69f90"; BASE="#f4f1ea"; FG="#161412"
         BD="#645f54"; HI_BEVEL="#f5f2ea"; SH_BEVEL="#645f54"
         ACCENT="#b34d47"; ACCENT_HI="#de8e89"; ACCENT_SH="#61221e"; SEP="#827c6e"
+        XFILE_SEL="#dfb5ae"
         ;;
 esac
 
@@ -506,3 +511,29 @@ style "cde-default" {
 
 class "GtkWidget" style "cde-default"
 EOF
+
+# 5. Sync XFile (Motif) CDE Colors
+cat > "$XFILE_XRDB" <<EOF
+! CDE Workstation XFile (Motif) Colors — auto-synced by set-palette.sh ($NAME)
+XFile*background: $BG
+XFile*foreground: $FG
+XFile*troughColor: $TROUGH
+XFile*armColor: $BG2
+XFile*selectColor: $ACCENT
+XFile*highlightColor: $ACCENT
+XFile*XmTextField.background: $BASE
+XFile*XmTextField.foreground: $FG
+XFile*XmText.background: $BASE
+XFile*XmText.foreground: $FG
+XFile*FileList.background: $BASE
+XFile*FileList.foreground: $FG
+XFile*FileList.selectColor: $XFILE_SEL
+xfileProgressDialog*background: $BG
+xfileProgressDialog*foreground: $FG
+xfileMountDialog*background: $BG
+xfileMountDialog*foreground: $FG
+EOF
+
+if command -v xrdb >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]; then
+    xrdb -nocpp -merge "$XFILE_XRDB" 2>/dev/null || true
+fi

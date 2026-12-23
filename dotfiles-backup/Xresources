@@ -1,16 +1,18 @@
 ! Default is 96; 120 (125%) is well-suited for 2560x1600 laptop screens
 Xft.dpi: 120
-! --- 基础外观与字体（上古工作站灵魂） ---
+! --- 基础外观与字体（IBM Plex Mono 复古工作站编程字体 + 清晰抗锯齿） ---
 XTerm*termName: xterm-256color
 XTerm*locale: true
 XTerm*utf8: 1
-XTerm*faceName: Terminus
+! XTerm*faceName: Terminus
+! XTerm*faceName: Consolas
+XTerm*faceName: IBM Plex Mono
 XTerm*faceNameDoublesize: Noto Sans Mono CJK SC
-XTerm*faceSize: 12
+XTerm*faceSize: 11
 XTerm*inputMethod: fcitx
-! 防止字体模糊或行距过挤
+! 开启矢量字体抗锯齿与轻度微调
 XTerm*renderFont: true
-XTerm*antialias: false
+XTerm*antialias: true
 
 ! --- 复古磷光屏配色（IBM 黑底绿字） ---
 ! 如果你更喜欢经典的琥珀屏（黑底橘黄），把 foreground 改成 #ffb000
@@ -36,11 +38,15 @@ XTerm*VT100.Translations: #override \
 ! URxvt - Fine-Tuned IBM Workstation / CDE Configuration
 ! ==============================================================================
 
-! --- Font & CJK Fallback (Terminus sharp bitmap + clean Chinese fallback) ---
-URxvt.font:                 xft:Terminus:size=12:antialias=false,xft:Noto Sans CJK SC:size=11
-URxvt.boldFont:             xft:Terminus:bold:size=12:antialias=false,xft:Noto Sans CJK SC:bold:size=11
+! --- Font & CJK Fallback (IBM Plex Mono workstation coding font + Mono CJK fallback) ---
+! URxvt.font:                 xft:Terminus:size=12:antialias=false,xft:Noto Sans CJK SC:size=11
+! URxvt.boldFont:             xft:Terminus:bold:size=12:antialias=false,xft:Noto Sans CJK SC:bold:size=11
+! URxvt.font:                 xft:Consolas:size=11:antialias=true:hinting=true:hintstyle=hintslight,xft:Noto Sans Mono CJK SC:size=10:antialias=true
+! URxvt.boldFont:             xft:Consolas:bold:size=11:antialias=true:hinting=true:hintstyle=hintslight,xft:Noto Sans Mono CJK SC:bold:size=10:antialias=true
+URxvt.font:                 xft:IBM Plex Mono:style=Regular:size=11:antialias=true:hinting=true:hintstyle=hintslight,xft:Noto Sans Mono CJK SC:size=10:antialias=true
+URxvt.boldFont:             xft:IBM Plex Mono:style=Bold:size=11:antialias=true:hinting=true:hintstyle=hintslight,xft:Noto Sans Mono CJK SC:bold:size=10:antialias=true
 URxvt.letterSpace:          0
-URxvt.lineSpace:            1
+URxvt.lineSpace:            2
 URxvt.inputMethod:          fcitx
 URxvt.preeditType:          OverTheSpot,Root
 
@@ -108,3 +114,86 @@ URxvt.color14:              #55ddee
 ! White / Light Grey
 URxvt.color7:               #b0c4b0
 URxvt.color15:              #e0ffe0
+
+! ==============================================================================
+! XFile (Motif) - Classic Sun Solaris CDE Typography & Workstation Preferences
+! ==============================================================================
+XFile.geometry: 780x520
+XFile.appNameInTitle: False
+XFile.fullPathInTitle: True
+XFile.confirmRemoval: always
+XFile.userMounts: True
+XFile.pathField: True
+XFile.statusField: True
+XFile.iconSize: auto
+XFile*FileList.viewMode: compact
+XFile*FileList.sortOrder: name
+XFile*FileList.sortDirection: ascend
+XFile*FileList.numberedSort: True
+
+! Workstation helper applications for XFile's file-type database
+XFile.tools.terminal: urxvt
+XFile.variable.terminal: urxvt -e
+XFile.variable.textEditor: urxvt -e vim
+XFile.variable.imageViewer: feh
+XFile.variable.imageEditor: feh
+XFile.variable.pdfViewer: wpspdf
+XFile.variable.webBrowser: firefox
+
+! Solaris CDE UI Fonts (TeX Gyre Heros = Classic Solaris Helvetica)
+XFile*renderTable: variable
+XFile*renderTable.variable.fontType: FONT_IS_XFT
+XFile*renderTable.variable.fontName: TeX Gyre Heros
+XFile*renderTable.variable.fontSize: 10
+
+! Bold Solaris Helvetica for Menu Bar, Menus & Path Bar Buttons
+XFile*XmRowColumn*renderTable: variable
+XFile*XmRowColumn*renderTable.variable.fontType: FONT_IS_XFT
+XFile*XmRowColumn*renderTable.variable.fontName: TeX Gyre Heros
+XFile*XmRowColumn*renderTable.variable.fontStyle: Bold
+XFile*XmRowColumn*renderTable.variable.fontSize: 10
+
+XFile*PathField.renderTable: variable
+XFile*PathField.renderTable.variable.fontType: FONT_IS_XFT
+XFile*PathField.renderTable.variable.fontName: TeX Gyre Heros
+XFile*PathField.renderTable.variable.fontStyle: Bold
+XFile*PathField.renderTable.variable.fontSize: 10
+
+! Fixed-width workstation font for text input fields
+XFile*XmTextField.renderTable: fixed
+XFile*XmTextField.renderTable.fixed.fontType: FONT_IS_XFT
+XFile*XmTextField.renderTable.fixed.fontName: IBM Plex Mono
+XFile*XmTextField.renderTable.fixed.fontSize: 10
+
+XFile*XmText.renderTable: fixed
+XFile*XmText.renderTable.fixed.fontType: FONT_IS_XFT
+XFile*XmText.renderTable.fixed.fontName: IBM Plex Mono
+XFile*XmText.renderTable.fixed.fontSize: 10
+
+! File List Widget Fonts (Regular / Bold Directories / Italic Symlinks / Bold Special)
+XFile*FileList.renderTable: regular directory symlink special
+XFile*FileList.renderTable.regular.fontType: FONT_IS_XFT
+XFile*FileList.renderTable.regular.fontName: TeX Gyre Heros
+XFile*FileList.renderTable.regular.fontSize: 10
+XFile*FileList.renderTable.directory.fontType: FONT_IS_XFT
+XFile*FileList.renderTable.directory.fontName: TeX Gyre Heros
+XFile*FileList.renderTable.directory.fontStyle: Bold
+XFile*FileList.renderTable.directory.fontSize: 10
+XFile*FileList.renderTable.symlink.fontType: FONT_IS_XFT
+XFile*FileList.renderTable.symlink.fontName: TeX Gyre Heros
+XFile*FileList.renderTable.symlink.fontStyle: Italic
+XFile*FileList.renderTable.symlink.fontSize: 10
+XFile*FileList.renderTable.special.fontType: FONT_IS_XFT
+XFile*FileList.renderTable.special.fontName: TeX Gyre Heros
+XFile*FileList.renderTable.special.fontStyle: Bold
+XFile*FileList.renderTable.special.fontSize: 10
+
+! Standalone XFile progress & mount dialogs
+xfileProgressDialog*renderTable: variable
+xfileProgressDialog*renderTable.variable.fontType: FONT_IS_XFT
+xfileProgressDialog*renderTable.variable.fontName: TeX Gyre Heros
+xfileProgressDialog*renderTable.variable.fontSize: 10
+xfileMountDialog*renderTable: variable
+xfileMountDialog*renderTable.variable.fontType: FONT_IS_XFT
+xfileMountDialog*renderTable.variable.fontName: TeX Gyre Heros
+xfileMountDialog*renderTable.variable.fontSize: 10

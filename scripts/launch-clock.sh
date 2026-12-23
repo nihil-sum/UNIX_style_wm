@@ -1,5 +1,8 @@
 #!/bin/sh
 # Dynamic wrapper for urclock so it always reads the active CDE palette colors on respawn
+DELAY="${1:-0}"
+[ "$DELAY" != "0" ] && sleep "$DELAY"
+
 PALETTE="$HOME/.fvwm/palettes/current.fvwm"
 
 BG="#e8e4d8"

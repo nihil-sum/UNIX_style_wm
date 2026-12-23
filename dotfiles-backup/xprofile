@@ -1,0 +1,85 @@
+#!/bin/sh
+# Shared CDE Workstation X11 Session Initialization
+# Sourced automatically by LightDM (NixOS xsession-wrapper) and by ~/.xinitrc
+
+# --- Motif / CDE Workstation Theme & Toolkit Exports ---
+export GTK_THEME=CDE-Workstation
+
+# --- Input Method (Fcitx5 for X11 / GTK / Qt / XIM terminals) ---
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx
+export SDL_IM_MODULE=fcitx
+export GLFW_IM_MODULE=ibus
+
+# Ensure D-Bus session bus is active and knows DISPLAY + Theme + IM env vars
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-launch >/dev/null 2>&1; then
+    eval "$(dbus-launch --sh-syntax --exit-with-session)"
+fi
+if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+    dbus-update-activation-environment --systemd \
+        DISPLAY XAUTHORITY GTK_THEME GTK_IM_MODULE QT_IM_MODULE XMODIFIERS SDL_IM_MODULE GLFW_IM_MODULE 2>/dev/null || true
+fi
+
+# Load X11 resources (Terminus / CJK fallback / XIM / XFile Motif settings)
+if command -v xrdb >/dev/null 2>&1 && [ -r "$HOME/.Xresources" ]; then
+    xrdb -nocpp -merge "$HOME/.Xresources"
+fi
+if command -v xrdb >/dev/null 2>&1 && [ -r "$HOME/.fvwm/xfile-colors.xrdb" ]; then
+    xrdb -nocpp -merge "$HOME/.fvwm/xfile-colors.xrdb"
+fi
+
+# Auto-configure displays (enable external HDMI-1-0 when connected)
+if [ -x "$HOME/.fvwm/scripts/setup-displays.sh" ]; then
+    "$HOME/.fvwm/scripts/setup-displays.sh"
+fi
+
+# Idle screensaver & DPMS power-saving timings (lock at 5 min, standby/suspend/off)
+if command -v xset >/dev/null 2>&1; then
+    xset s 300 5
+    xset dpms 360 600 900
+fi
+
+# Compositor (Motif-safe zero-radius, zero-fade config)
+if command -v picom >/dev/null 2>&1 && ! pgrep -x picom >/dev/null 2>&1; then
+    picom --config "$HOME/.fvwm/picom.conf" -b
+fi
+
+# Notification daemon (palette-synced CDE Dunst theme)
+if command -v dunst >/dev/null 2>&1 && ! pgrep -x dunst >/dev/null 2>&1; then
+    dunst -conf "$HOME/.fvwm/dunstrc" &
+fi
+
+# Polkit authentication agent for GUI elevation prompts
+if ! pgrep -f "polkit-gnome-authentication-agent-1|lxqt-policykit-agent" >/dev/null 2>&1; then
+    for agent in \
+        /run/current-system/sw/libexec/polkit-gnome-authentication-agent-1 \
+        /run/current-system/sw/libexec/lxqt-policykit-agent; do
+        if [ -x "$agent" ]; then
+            "$agent" &
+            break
+        fi
+    done
+fi
+
+# Automatic lock on idle and systemd suspend/lid-close
+if command -v xss-lock >/dev/null 2>&1 && ! pgrep -x xss-lock >/dev/null 2>&1; then
+    xss-lock --transfer-sleep-lock -- "$HOME/.fvwm/scripts/lock-screen.sh" --nofork &
+fi
+
+# Input method, Bluetooth applet, System Tray, and Battery Watchdog
+if command -v fcitx5 >/dev/null 2>&1 && ! pgrep -x fcitx5 >/dev/null 2>&1; then
+    fcitx5 -d
+fi
+if command -v blueman-applet >/dev/null 2>&1 && ! pgrep -f blueman-applet >/dev/null 2>&1; then
+    blueman-applet &
+fi
+if command -v stalonetray >/dev/null 2>&1 && ! pgrep -x stalonetray >/dev/null 2>&1; then
+    stalonetray -c "$HOME/.fvwm/stalonetrayrc" &
+fi
+if command -v qtalarm >/dev/null 2>&1 && ! pgrep -x qtalarm >/dev/null 2>&1 && ! pgrep -x .qtalarm-wrappe >/dev/null 2>&1; then
+    (sleep 1.5; exec qtalarm) &
+fi
+if [ -x "$HOME/.fvwm/scripts/battery-watch.sh" ] && ! pgrep -f battery-watch.sh >/dev/null 2>&1; then
+    "$HOME/.fvwm/scripts/battery-watch.sh" &
+fi

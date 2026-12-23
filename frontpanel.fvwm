@@ -22,12 +22,12 @@ DestroyModuleConfig CDEFrontPanel: *
 
 # 2. Classic X11 Analog Workstation Clock (urclock via dynamic palette wrapper)
 *CDEFrontPanel: (4x1, Colorset 11, Frame -2, Padding 3 3, \
-    Swallow (NoHints, Respawn, UseOld) "rclock" \
+    Swallow (NoHints, Respawn) "rclock" \
     `Exec exec $[FVWM_USERDIR]/scripts/launch-clock.sh`)
 
 # 3. Classic CDE Calendar Date Tile (FvwmScript)
 *CDEFrontPanel: (4x1, Colorset 11, Frame -2, Padding 1 1, \
-    Swallow (NoHints, Respawn, UseOld) "CDECalendar" \
+    Swallow (NoHints, Respawn) "CDECalendar" \
     `Module FvwmScript $[FVWM_USERDIR]/scripts/FvwmScript-CDECalendar`)
 
 # 4. Launcher: Terminal + Subpanel Drawer
@@ -48,7 +48,7 @@ DestroyModuleConfig CDEFrontPanel: *
     Action(Mouse 1) `Menu MenuSubFiles Rectangle $widthx$height+$left+$top 0 -100m`)
 *CDEFrontPanel: (1x4, Colorset 6, Frame 2, Padding 2 2, \
     Icon files.xpm, Title "Files", \
-    Action(Mouse 1) `Exec exec pcmanfm`, \
+    Action(Mouse 1) `Exec exec $[infostore.filemgr] ~`, \
     Action(Mouse 3) `Menu MenuSubFiles Rectangle $widthx$height+$left+$top 0 -100m`)
 *CDEFrontPanel: (End)
 
@@ -122,7 +122,7 @@ DestroyModuleConfig CDEFrontPanel: *
 
 # 10. Workstation Live Telemetry Strip (CPU / MEM / BAT / VOL)
 *CDEFrontPanel: (9x1, Colorset 11, Frame -2, Padding 1 1, \
-    Swallow (NoHints, Respawn, UseOld) "CDEStatus" \
+    Swallow (NoHints, Respawn) "CDEStatus" \
     `Module FvwmScript $[FVWM_USERDIR]/scripts/FvwmScript-CDEStatus`)
 
 # 11. Right Textured CDE Panel Handle
@@ -132,8 +132,8 @@ DestroyModuleConfig CDEFrontPanel: *
     Action(Mouse 2) `Move`, \
     Action(Mouse 3) `RaiseLower`)
 
-# Window Style for CDEFrontPanel
-Style "CDEFrontPanel" \
+# Window Style for CDEFrontPanel (matches per-monitor instances CDEFrontPanel_*)
+Style "CDEFrontPanel*" \
     NoTitle, NoHandles, Sticky, WindowListSkip, CirculateSkip, \
     BorderWidth 3, HandleWidth 3, FixedSize, \
     NeverFocus, Layer 0 4

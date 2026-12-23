@@ -1,0 +1,18 @@
+! CDE Workstation XFile (Motif) Colors — auto-synced by set-palette.sh (solaris-terracotta)
+XFile*background: #cec9bc
+XFile*foreground: #161412
+XFile*troughColor: #a69f90
+XFile*armColor: #bfb9ab
+XFile*selectColor: #b34d47
+XFile*highlightColor: #b34d47
+XFile*XmTextField.background: #f4f1ea
+XFile*XmTextField.foreground: #161412
+XFile*XmText.background: #f4f1ea
+XFile*XmText.foreground: #161412
+XFile*FileList.background: #f4f1ea
+XFile*FileList.foreground: #161412
+XFile*FileList.selectColor: #dfb5ae
+xfileProgressDialog*background: #cec9bc
+xfileProgressDialog*foreground: #161412
+xfileMountDialog*background: #cec9bc
+xfileMountDialog*foreground: #161412
